@@ -85,7 +85,7 @@
           <span id="badgeHardwareCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-500/30">0</span>
         </button>
 
-        <!-- 3. 新增：電動門開關方式按鈕 -->
+        <!-- 3. 電動門開關方式按鈕 -->
         <button
           id="btnElectricGallery"
           type="button"
@@ -99,7 +99,7 @@
           <span id="badgeElectricCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-violet-500/20 text-violet-200 border border-violet-500/30">0</span>
         </button>
 
-        <!-- 4. 新增：開槽尺寸區按鈕 -->
+        <!-- 4. 開槽尺寸區按鈕 -->
         <button
           id="btnGrooveGallery"
           type="button"
@@ -546,7 +546,7 @@
     <span id="toastMsg">已複製規格結果至剪貼簿！</span>
   </div>
 
-  <!-- 照片圖庫管理 Modal (玻璃圖片區 / 五金配件區 / 電動門開關方式 / 開槽尺寸區 共用) -->
+  <!-- 照片圖庫管理 Modal -->
   <div
     id="mediaModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-3 sm:p-4"
@@ -564,7 +564,7 @@
           </div>
           <div>
             <h3 id="mediaModalTitle" class="font-bold text-base sm:text-lg">玻璃圖片區</h3>
-            <p id="mediaModalSubtitle" class="text-xs text-slate-400">照片將儲存於本機裝置，無網路也能隨時查閱</p>
+            <p id="mediaModalSubtitle" class="text-xs text-slate-400">照片將儲存於本機裝置；刪除或更名需輸入管理密碼</p>
           </div>
         </div>
         <button type="button" onclick="closeMediaModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition">
@@ -576,7 +576,6 @@
 
       <!-- 工具列與四區分頁切換 -->
       <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <!-- 四區快速切換 -->
         <div class="inline-flex flex-wrap rounded-xl bg-slate-200/80 p-1 gap-1">
           <button
             type="button"
@@ -612,7 +611,6 @@
           </button>
         </div>
 
-        <!-- 上傳按鈕 -->
         <div class="flex items-center gap-2">
           <input
             type="file"
@@ -651,6 +649,71 @@
             <p id="mediaEmptyTitle" class="text-sm font-bold text-slate-700">尚未上傳任何照片</p>
             <p class="text-xs text-slate-500 mt-1">點擊右上角「上傳 / 拍攝照片」即可新增樣品或現場照片</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增：密碼驗證 Modal（刪除照片 / 變更照片名稱用） -->
+  <div
+    id="authPasswordModal"
+    class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="authModalTitle"
+  >
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden" onclick="event.stopPropagation()">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h3 id="authModalTitle" class="font-bold text-base">請輸入管理密碼</h3>
+        </div>
+        <button type="button" onclick="cancelPasswordAuth()" class="text-slate-400 hover:text-white p-1 rounded-lg transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p id="authModalDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          執行此操作需要輸入密碼以確認權限。
+        </p>
+
+        <div>
+          <label for="authPasswordInput" class="block text-xs font-bold text-slate-700 mb-1.5">密碼</label>
+          <input
+            type="password"
+            inputmode="numeric"
+            id="authPasswordInput"
+            placeholder="請輸入密碼"
+            onkeydown="if (event.key === 'Enter') { event.preventDefault(); confirmPasswordAuth(); }"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-slate-900 font-semibold tracking-wider focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition"
+          />
+          <p id="authErrorMsg" class="hidden text-xs font-semibold text-rose-600 mt-1.5">
+            ✕ 密碼錯誤，請重新輸入
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button
+            type="button"
+            onclick="cancelPasswordAuth()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition"
+          >
+            取消
+          </button>
+          <button
+            type="button"
+            onclick="confirmPasswordAuth()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition"
+          >
+            確認
+          </button>
         </div>
       </div>
     </div>
@@ -746,7 +809,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'door_screen_calc_state_v11';
+    const STORAGE_KEY = 'door_screen_calc_state_v12';
+    const MEDIA_ADMIN_PASSWORD = '741082503410';
+
     const DEFAULTS = {
       A6: 3000,
       A4: 2400,
@@ -805,6 +870,51 @@
     let latestSummaryText = '';
 
     // ==========================================
+    // 密碼驗證邏輯（刪除照片 / 變更照片名稱）
+    // ==========================================
+    let pendingAuthAction = null;
+
+    function requestPasswordAuth(description, onSuccess, onCancel) {
+      pendingAuthAction = { onSuccess, onCancel };
+      document.getElementById('authModalDesc').textContent = description;
+      const input = document.getElementById('authPasswordInput');
+      const errMsg = document.getElementById('authErrorMsg');
+      input.value = '';
+      errMsg.classList.add('hidden');
+
+      const modal = document.getElementById('authPasswordModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function confirmPasswordAuth() {
+      const input = document.getElementById('authPasswordInput');
+      const errMsg = document.getElementById('authErrorMsg');
+      if (input.value === MEDIA_ADMIN_PASSWORD) {
+        const cb = pendingAuthAction ? pendingAuthAction.onSuccess : null;
+        pendingAuthAction = null;
+        const modal = document.getElementById('authPasswordModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        if (typeof cb === 'function') cb();
+      } else {
+        errMsg.classList.remove('hidden');
+        input.focus();
+        input.select();
+      }
+    }
+
+    function cancelPasswordAuth() {
+      const cb = pendingAuthAction ? pendingAuthAction.onCancel : null;
+      pendingAuthAction = null;
+      const modal = document.getElementById('authPasswordModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (typeof cb === 'function') cb();
+    }
+
+    // ==========================================
     // IndexedDB 本機離線照片資料庫 (4大分類管理)
     // ==========================================
     const DB_NAME = 'DoorScreenMediaDB';
@@ -815,7 +925,7 @@
     const MEDIA_CATEGORIES = {
       glass: {
         title: '玻璃圖片區',
-        subtitle: '管理長虹玻璃、清玻、灰玻等樣品與實裝照片（本機離線儲存）',
+        subtitle: '管理長虹玻璃、清玻、灰玻等樣品與實裝照片（刪除或更名需密碼）',
         iconBg: 'bg-cyan-600',
         activeTabText: 'text-cyan-700',
         defaultLabel: '玻璃樣品',
@@ -823,7 +933,7 @@
       },
       hardware: {
         title: '五金配件區',
-        subtitle: '管理軌道、吊輪、緩衝器、把手等五金配件照片（本機離線儲存）',
+        subtitle: '管理軌道、吊輪、緩衝器、把手等五金配件照片（刪除或更名需密碼）',
         iconBg: 'bg-amber-600',
         activeTabText: 'text-amber-700',
         defaultLabel: '五金配件',
@@ -831,7 +941,7 @@
       },
       electric: {
         title: '電動門開關方式',
-        subtitle: '管理感應器、無線按壓開關、遙控器與接線方式照片（本機離線儲存）',
+        subtitle: '管理感應器、無線按壓開關、遙控器與接線方式照片（刪除或更名需密碼）',
         iconBg: 'bg-violet-600',
         activeTabText: 'text-violet-700',
         defaultLabel: '電動門開關',
@@ -839,7 +949,7 @@
       },
       groove: {
         title: '開槽尺寸區',
-        subtitle: '管理天花板預留槽、嵌入軌道與地輪開槽尺寸圖照片（本機離線儲存）',
+        subtitle: '管理天花板預留槽、嵌入軌道與地輪開槽尺寸圖照片（刪除或更名需密碼）',
         iconBg: 'bg-rose-600',
         activeTabText: 'text-rose-700',
         defaultLabel: '開槽尺寸圖',
@@ -1025,22 +1135,47 @@
       showToast('照片已成功儲存至本機！');
     }
 
-    async function renameMediaItem(id, newName) {
-      const items = await getAllMediaItems();
-      const target = items.find(i => i.id === id);
-      if (target) {
-        target.name = newName.trim() || '未命名照片';
-        await saveMediaItem(target);
-        showToast('已更新名稱備註');
+    async function renameMediaItem(id, inputEl, oldEncodedName) {
+      const oldName = decodeURIComponent(oldEncodedName || '');
+      const proposedName = inputEl.value.trim() || '未命名照片';
+      if (proposedName === oldName) {
+        inputEl.value = oldName;
+        return;
       }
+
+      requestPasswordAuth(
+        `變更照片名稱（「${oldName}」→「${proposedName}」）需輸入管理密碼：`,
+        async () => {
+          const items = await getAllMediaItems();
+          const target = items.find(i => i.id === id);
+          if (target) {
+            target.name = proposedName;
+            await saveMediaItem(target);
+            inputEl.dataset.currentName = encodeURIComponent(proposedName);
+            showToast('已更新照片名稱');
+          }
+        },
+        () => {
+          inputEl.value = oldName;
+          showToast('已取消變更名稱');
+        }
+      );
     }
 
-    async function removeMediaItem(id) {
-      if (!confirm('確定要刪除這張照片嗎？')) return;
-      await deleteMediaItem(id);
-      await renderMediaGrid();
-      await updateMediaBadges();
-      showToast('已刪除照片');
+    function removeMediaItem(id, encodedName) {
+      const displayName = decodeURIComponent(encodedName || '此照片');
+      requestPasswordAuth(
+        `刪除「${displayName}」需輸入管理密碼：`,
+        async () => {
+          await deleteMediaItem(id);
+          await renderMediaGrid();
+          await updateMediaBadges();
+          showToast('已刪除照片');
+        },
+        () => {
+          showToast('已取消刪除');
+        }
+      );
     }
 
     function openLightbox(dataUrl, caption) {
@@ -1079,14 +1214,15 @@
       emptyState.classList.add('hidden');
       grid.innerHTML = filtered.map(item => {
         const safeName = item.name.replace(/"/g, '&quot;');
+        const encodedName = encodeURIComponent(item.name);
         return `
           <div class="bg-white rounded-xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col group">
             <div class="relative aspect-square bg-slate-900 overflow-hidden cursor-zoom-in" onclick="openLightbox('${item.dataUrl}', '${safeName}')">
               <img src="${item.dataUrl}" alt="${safeName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
               <button
                 type="button"
-                onclick="event.stopPropagation(); removeMediaItem('${item.id}')"
-                title="刪除照片"
+                onclick="event.stopPropagation(); removeMediaItem('${item.id}', '${encodedName}')"
+                title="刪除照片（需密碼）"
                 class="absolute top-2 right-2 w-7 h-7 rounded-lg bg-slate-900/75 hover:bg-rose-600 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -1098,8 +1234,9 @@
               <input
                 type="text"
                 value="${safeName}"
-                onchange="renameMediaItem('${item.id}', this.value)"
-                placeholder="輸入規格或名稱..."
+                data-current-name="${encodedName}"
+                onchange="renameMediaItem('${item.id}', this, this.dataset.currentName)"
+                placeholder="輸入規格或名稱（需密碼）..."
                 class="w-full text-xs font-bold text-slate-800 bg-slate-50 hover:bg-slate-100 focus:bg-white px-2 py-1 rounded border border-transparent focus:border-blue-500 outline-none transition"
               />
               <span class="text-[10px] text-slate-400 px-2">${item.createdAt}</span>
@@ -1687,7 +1824,7 @@
 
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
           const swCode = `
-            const CACHE_NAME = 'door-calc-offline-v11';
+            const CACHE_NAME = 'door-calc-offline-v12';
             self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll([self.location.href]).catch(() => {}))); });
             self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
             self.addEventListener('fetch', (e) => {
@@ -1714,6 +1851,9 @@
 
     const mediaModal = document.getElementById('mediaModal');
     mediaModal.addEventListener('click', (e) => { if (e.target === mediaModal) closeMediaModal(); });
+
+    const authPasswordModal = document.getElementById('authPasswordModal');
+    authPasswordModal.addEventListener('click', (e) => { if (e.target === authPasswordModal) cancelPasswordAuth(); });
 
     const btnToggleDetails = document.getElementById('btnToggleDetails');
     const detailsContent = document.getElementById('detailsContent');
