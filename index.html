@@ -519,7 +519,7 @@
         </div>
 
         <div class="w-full bg-slate-50 rounded-xl border border-slate-200/80 p-3 sm:p-5 overflow-hidden">
-          <svg id="openingDirectionSvg" viewBox="0 0 820 270" class="w-full h-auto max-h-96 select-none" role="img" aria-label="門扇開向疊合動態示意圖"></svg>
+          <svg id="openingDirectionSvg" viewBox="0 0 880 270" class="w-full h-auto max-h-[28rem] select-none" role="img" aria-label="門扇開向疊合動態示意圖"></svg>
         </div>
       </div>
     </section>
@@ -811,7 +811,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
 
   <script>
-    const STORAGE_KEY = 'door_screen_calc_state_v14';
+    const STORAGE_KEY = 'door_screen_calc_state_v15';
     const MEDIA_ADMIN_PASSWORD = '741082503410';
 
     const firebaseConfig = {
@@ -873,7 +873,7 @@
       C7: '同步連動',
       openingDir: 'both',
       primarySide: 'outer',
-      slideProgress: 0 // 0 = 展開, 1 = 關合
+      slideProgress: 0
     };
 
     let currentOpeningDir = DEFAULTS.openingDir;
@@ -1410,7 +1410,7 @@
     // 核心尺寸計算、立面圖與「按住箭頭拉動」俯視動畫
     // ==========================================
     let holdAnimFrame = null;
-    let holdDirection = 0; // -1 向左/展開, +1 向右/關合
+    let holdDirection = 0;
     let lastHoldTime = 0;
 
     function updateSlideBadge() {
@@ -1435,7 +1435,7 @@
       const dt = Math.min(0.05, (timestamp - lastHoldTime) / 1000);
       lastHoldTime = timestamp;
 
-      const speed = 0.65; // 每秒約滑動 65% 行程
+      const speed = 0.85;
       setSlideProgress(slideProgress + holdDirection * speed * dt);
 
       if ((holdDirection > 0 && slideProgress >= 1) || (holdDirection < 0 && slideProgress <= 0)) {
@@ -1624,20 +1624,20 @@
       const isSync = (elC7 && elC7.value === '同步連動');
 
       const renderSideGroup = (side, centerX, scale) => {
-        const panelW = 132 * scale;
-        const panelH = 16 * scale;
-        const panelGapY = 6 * scale;
-        const stepX = 7 * scale;
-        const maxTravel = 52 * scale; // 最大滑動行程位移量
+        const panelW = 126 * scale;
+        const panelH = 18 * scale;
+        const panelGapY = 7 * scale;
+        const stepX = 11 * scale;
+        const maxTravel = 105 * scale; // 拉大最大滑動距離，讓作動更明顯
         const postW = 24 * scale;
-        const postH = Math.max(95 * scale, (count * (panelH + panelGapY) + 34 * scale));
+        const postH = Math.max(105 * scale, (count * (panelH + panelGapY) + 38 * scale));
         const startY = 58;
 
         let groupSvg = '';
 
         const postX = side === 'left'
-          ? centerX - (panelW / 2 + postW + maxTravel * 0.45)
-          : centerX + (panelW / 2 + maxTravel * 0.45);
+          ? centerX - (panelW / 2 + postW + maxTravel * 0.42)
+          : centerX + (panelW / 2 + maxTravel * 0.42);
 
         const groupCenterX = postX + postW / 2 + (side === 'left' ? (panelW + maxTravel) * 0.48 : -(panelW + maxTravel) * 0.48);
 
@@ -1655,13 +1655,24 @@
 
         const stackStartY = startY + (postH - (count * panelH + (count - 1) * panelGapY)) / 2;
 
+        // 畫出滑軌參考底線，讓位移幅度更清楚
+        const railStartX = side === 'left' ? postX + postW : postX - panelW - maxTravel;
+        const railWidth = panelW + maxTravel;
+        groupSvg += `
+          <rect x="${railStartX}" y="${stackStartY - 4}" width="${railWidth}" height="${count * (panelH + panelGapY) + 2}" rx="6" fill="#e2e8f0" opacity="0.45" stroke="#cbd5e1" stroke-dasharray="4 3" stroke-width="1" />
+        `;
+
+        let primaryCurrentOffset = 0;
+
         for (let i = 0; i < count; i++) {
           const isPrimary = isPrimaryInner ? (i === 0) : (i === count - 1);
           const stepIndex = isPrimaryInner ? (count - 1 - i) : i;
 
-          // 連動比例：主扇移動 100% 行程，其餘連動扇按階層比例位移；若不連動則只有主扇移動
-          const doorFactor = isPrimary ? 1 : (isSync ? Math.max(0.25, (stepIndex + 1) / Math.max(1, count)) : 0);
+          // 主扇移動 100% 行程，其餘門扇按階層分明連動
+          const tierRatio = count > 1 ? ((stepIndex + 1) / count) : 1;
+          const doorFactor = isPrimary ? 1 : (isSync ? Math.pow(tierRatio, 0.78) : 0);
           const travelOffset = slideProgress * maxTravel * doorFactor;
+          if (isPrimary) primaryCurrentOffset = travelOffset;
 
           const y = stackStartY + i * (panelH + panelGapY);
           const baseX = side === 'left'
@@ -1674,7 +1685,7 @@
 
           const fillColor = isPrimary ? '#38bdf8' : '#2b3eb1';
           const strokeColor = isPrimary ? '#0284c7' : '#1e293b';
-          const strokeWidth = isPrimary ? '1.8' : '0.8';
+          const strokeWidth = isPrimary ? '2' : '0.9';
 
           const doorNumber = isPrimaryInner ? (i + 1) : (count - i);
           const labelText = isPrimary ? '第一扇 主扇' : `門扇 ${doorNumber}`;
@@ -1682,38 +1693,41 @@
 
           groupSvg += `
             <rect x="${x}" y="${y}" width="${panelW}" height="${panelH}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="${strokeWidth}" rx="2" />
-            <text x="${x + panelW / 2}" y="${y + panelH / 2 + 3.5}" text-anchor="middle" fill="${textColor}" font-size="${10 * scale}" font-weight="700">
+            <text x="${x + panelW / 2}" y="${y + panelH / 2 + 4}" text-anchor="middle" fill="${textColor}" font-size="${10 * scale}" font-weight="700">
               ${labelText}
             </text>
           `;
         }
 
-        const arrowY = startY + postH + 16;
-        const arrowLen = panelW * 0.85;
-        const arrowStartX = side === 'left' ? postX + postW + 14 : postX - 14;
+        const arrowY = startY + postH + 18;
+        const arrowLen = panelW * 0.92;
+        const arrowStartX = side === 'left' ? postX + postW + 10 : postX - 10;
         const arrowEndX = side === 'left' ? arrowStartX + arrowLen : arrowStartX - arrowLen;
-        const headSize = 11 * scale;
+        const headSize = 12 * scale;
 
         if (side === 'left') {
           groupSvg += `
-            <line x1="${arrowStartX}" y1="${arrowY}" x2="${arrowEndX - headSize + 2}" y2="${arrowY}" stroke="#9333ea" stroke-width="${6 * scale}" />
-            <polygon points="${arrowEndX},${arrowY} ${arrowEndX - headSize * 1.4},${arrowY - headSize * 0.75} ${arrowEndX - headSize * 1.4},${arrowY + headSize * 0.75}" fill="#9333ea" />
+            <line x1="${arrowStartX}" y1="${arrowY}" x2="${arrowEndX - headSize + 2}" y2="${arrowY}" stroke="#9333ea" stroke-width="${6.5 * scale}" />
+            <polygon points="${arrowEndX},${arrowY} ${arrowEndX - headSize * 1.45},${arrowY - headSize * 0.8} ${arrowEndX - headSize * 1.45},${arrowY + headSize * 0.8}" fill="#9333ea" />
           `;
         } else {
           groupSvg += `
-            <line x1="${arrowStartX}" y1="${arrowY}" x2="${arrowEndX + headSize - 2}" y2="${arrowY}" stroke="#9333ea" stroke-width="${6 * scale}" />
-            <polygon points="${arrowEndX},${arrowY} ${arrowEndX + headSize * 1.4},${arrowY - headSize * 0.75} ${arrowEndX + headSize * 1.4},${arrowY + headSize * 0.75}" fill="#9333ea" />
+            <line x1="${arrowStartX}" y1="${arrowY}" x2="${arrowEndX + headSize - 2}" y2="${arrowY}" stroke="#9333ea" stroke-width="${6.5 * scale}" />
+            <polygon points="${arrowEndX},${arrowY} ${arrowEndX + headSize * 1.45},${arrowY - headSize * 0.8} ${arrowEndX + headSize * 1.45},${arrowY + headSize * 0.8}" fill="#9333ea" />
           `;
         }
 
         const captionText = side === 'left' ? '左拉：左向右關' : '右拉：右向左關';
         groupSvg += `
-          <text x="${groupCenterX}" y="${arrowY + 24}" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">
+          <text x="${groupCenterX}" y="${arrowY + 23}" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">
             ${captionText}
+          </text>
+          <text x="${groupCenterX}" y="${arrowY + 38}" text-anchor="middle" fill="#7e22ce" font-size="11" font-weight="700">
+            主扇位移 ${Math.round(primaryCurrentOffset)} px（${Math.round(slideProgress * 100)}%）
           </text>
         `;
 
-        const outerBadgeY = arrowY + 34;
+        const outerBadgeY = arrowY + 46;
         groupSvg += `
           <rect x="${groupCenterX - 24}" y="${outerBadgeY}" width="48" height="24" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2" />
           <text x="${groupCenterX}" y="${outerBadgeY + 17}" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="800">外</text>
@@ -1722,27 +1736,27 @@
         return groupSvg;
       };
 
-      const dynamicHeight = Math.max(265, 175 + count * 22);
-      svg.setAttribute('viewBox', `0 0 820 ${dynamicHeight}`);
+      const dynamicHeight = Math.max(285, 195 + count * 25);
+      svg.setAttribute('viewBox', `0 0 880 ${dynamicHeight}`);
 
       let content = '';
 
       if (currentOpeningDir === 'both') {
-        content += renderSideGroup('left', 175, 1.0);
+        content += renderSideGroup('left', 195, 1.0);
 
-        const midBoxH = Math.max(84, count * 20 + 24);
-        const midBoxY = 58 + (Math.max(95, count * 22 + 34) - midBoxH) / 2;
+        const midBoxH = Math.max(88, count * 22 + 24);
+        const midBoxY = 58 + (Math.max(105, count * 25 + 38) - midBoxH) / 2;
         content += `
-          <rect x="380" y="${midBoxY}" width="60" height="${midBoxH}" rx="12" fill="#16a34a" />
-          <text x="410" y="${midBoxY + midBoxH / 2 - 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">開向</text>
-          <text x="410" y="${midBoxY + midBoxH / 2 + 12}" text-anchor="middle" fill="#dcfce7" font-size="10" font-weight="600">對照</text>
+          <rect x="410" y="${midBoxY}" width="60" height="${midBoxH}" rx="12" fill="#16a34a" />
+          <text x="440" y="${midBoxY + midBoxH / 2 - 4}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">開向</text>
+          <text x="440" y="${midBoxY + midBoxH / 2 + 12}" text-anchor="middle" fill="#dcfce7" font-size="10" font-weight="600">對照</text>
         `;
 
-        content += renderSideGroup('right', 645, 1.0);
+        content += renderSideGroup('right', 685, 1.0);
       } else if (currentOpeningDir === 'left') {
-        content += renderSideGroup('left', 410, 1.12);
+        content += renderSideGroup('left', 440, 1.12);
       } else {
-        content += renderSideGroup('right', 410, 1.12);
+        content += renderSideGroup('right', 440, 1.12);
       }
 
       svg.innerHTML = content;
@@ -1964,7 +1978,7 @@
 
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
           const swCode = `
-            const CACHE_NAME = 'door-calc-offline-v14';
+            const CACHE_NAME = 'door-calc-offline-v15';
             self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll([self.location.href]).catch(() => {}))); });
             self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
             self.addEventListener('fetch', (e) => {
