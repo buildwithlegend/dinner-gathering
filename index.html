@@ -32,7 +32,7 @@
 
   <!-- 頂部導覽列 -->
   <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-inner shrink-0">
           <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -44,7 +44,7 @@
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight">門扇與屏風尺寸計算器</h1>
+            <h1 class="text-base sm:text-xl font-bold tracking-tight">門扇與屏風尺寸計算器</h1>
             <span id="offlineStatusPill" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               離線可用
@@ -55,13 +55,42 @@
       </div>
 
       <!-- 操作按鈕群組 -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 新增：玻璃圖片區按鈕 -->
+        <button
+          id="btnGlassGallery"
+          type="button"
+          onclick="openMediaModal('glass')"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>玻璃圖片</span>
+          <span id="badgeGlassCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-500/30">0</span>
+        </button>
+
+        <!-- 新增：五金配件區按鈕 -->
+        <button
+          id="btnHardwareGallery"
+          type="button"
+          onclick="openMediaModal('hardware')"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span>五金配件</span>
+          <span id="badgeHardwareCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-500/30">0</span>
+        </button>
+
         <button
           id="btnInstallGuide"
           type="button"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
           </svg>
           <span>安裝 App</span>
@@ -72,7 +101,7 @@
           type="button"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
           <span class="hidden sm:inline">重設預設值</span>
@@ -84,7 +113,7 @@
           type="button"
           class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition active:scale-95 flex items-center gap-1.5"
         >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
           <span>複製結果</span>
@@ -370,18 +399,45 @@
       </div>
     </div>
 
-    <!-- 獨立分區：開向示意圖（含內外方向與主扇位置切換） -->
+    <!-- 獨立分區：開向與長虹玻璃配置示意圖 -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">3. 開向示意圖</h2>
-          <p class="text-xs text-slate-500 mt-0.5">俯視門扇疊合方向、內外方位與主扇前後位置標示</p>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">3. 開向與長虹玻璃配置示意圖</h2>
+          <p class="text-xs text-slate-500 mt-0.5">可切換檢視「俯視開向配置」或「長虹玻璃 3D 軸測透視圖」</p>
         </div>
 
-        <!-- 圖例、主扇內外切換與開向切換 -->
-        <div class="flex flex-wrap items-center gap-3">
-          <!-- 顏色圖例 -->
-          <div class="flex items-center gap-3 text-xs font-medium bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200/80">
+        <!-- 總功能大分頁切換 -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="示意圖主分頁">
+          <button
+            type="button"
+            id="mainTabPlan"
+            onclick="switchMainTab('plan')"
+            class="px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z" />
+            </svg>
+            <span>俯視開向圖</span>
+          </button>
+          <button
+            type="button"
+            id="mainTabGlass"
+            onclick="switchMainTab('glass')"
+            class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span>長虹玻璃 3D 視角</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 區塊 A：俯視開向圖工具列與畫布 -->
+      <div id="sectionPlanView" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50/80 p-3 rounded-xl border border-slate-200/80">
+          <div class="flex items-center gap-3 text-xs font-medium">
             <div class="flex items-center gap-1.5">
               <span class="w-3 h-3 rounded-sm bg-emerald-600 inline-block"></span>
               <span class="text-slate-700">固定邊</span>
@@ -396,59 +452,56 @@
             </div>
           </div>
 
-          <!-- 手動切換：主扇在外 / 主扇在內 -->
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="主扇內外位置">
-            <button
-              type="button"
-              id="btnPrimaryOuter"
-              onclick="setPrimarySide('outer')"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-700 shadow-sm transition"
-            >
-              主扇在外
-            </button>
-            <button
-              type="button"
-              id="btnPrimaryInner"
-              onclick="setPrimarySide('inner')"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
-            >
-              主扇在內
-            </button>
-          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-lg bg-slate-200/70 p-0.5" role="group">
+              <button type="button" id="btnPrimaryOuter" onclick="setPrimarySide('outer')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-sm transition">主扇在外</button>
+              <button type="button" id="btnPrimaryInner" onclick="setPrimarySide('inner')" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">主扇在內</button>
+            </div>
 
-          <!-- 開向切換：雙向對照 / 左拉 / 右拉 -->
-          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200/80" role="group" aria-label="選擇開向">
-            <button
-              type="button"
-              id="btnDirBoth"
-              onclick="setOpeningDirection('both')"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition"
-            >
-              雙向對照
-            </button>
-            <button
-              type="button"
-              id="btnDirLeft"
-              onclick="setOpeningDirection('left')"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
-            >
-              左拉
-            </button>
-            <button
-              type="button"
-              id="btnDirRight"
-              onclick="setOpeningDirection('right')"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
-            >
-              右拉
-            </button>
+            <div class="inline-flex rounded-lg bg-slate-200/70 p-0.5" role="group">
+              <button type="button" id="btnDirBoth" onclick="setOpeningDirection('both')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition">雙向對照</button>
+              <button type="button" id="btnDirLeft" onclick="setOpeningDirection('left')" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">左拉</button>
+              <button type="button" id="btnDirRight" onclick="setOpeningDirection('right')" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">右拉</button>
+            </div>
           </div>
+        </div>
+
+        <div class="w-full bg-slate-50 rounded-xl border border-slate-200/80 p-3 sm:p-5 overflow-hidden">
+          <svg id="openingDirectionSvg" viewBox="0 0 820 270" class="w-full h-auto max-h-80 select-none" role="img" aria-label="門扇開向疊合示意圖"></svg>
         </div>
       </div>
 
-      <!-- 開向示意圖 SVG 畫布區 -->
-      <div class="w-full bg-slate-50 rounded-xl border border-slate-200/80 p-3 sm:p-5 overflow-hidden">
-        <svg id="openingDirectionSvg" viewBox="0 0 820 270" class="w-full h-auto max-h-80 select-none" role="img" aria-label="門扇開向疊合示意圖"></svg>
+      <!-- 區塊 B：長虹玻璃 3D 軸測透視圖 -->
+      <div id="sectionGlassView" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50/80 p-3 rounded-xl border border-slate-200/80">
+          <div class="text-xs font-bold text-slate-700 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+            長虹玻璃 3D 透視與波紋凹凸面方向設定
+          </div>
+
+          <div class="inline-flex rounded-lg bg-slate-200/70 p-0.5" role="group" aria-label="玻璃凹凸面朝向">
+            <button
+              type="button"
+              id="btnGlassOuter"
+              onclick="setGlassOrientation('outer')"
+              class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-sm transition"
+            >
+              凸面朝外（室外側波紋）
+            </button>
+            <button
+              type="button"
+              id="btnGlassInner"
+              onclick="setGlassOrientation('inner')"
+              class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition"
+            >
+              凸面朝內（室內側波紋）
+            </button>
+          </div>
+        </div>
+
+        <div class="w-full bg-slate-50 rounded-xl border border-slate-200/80 p-3 sm:p-5 overflow-hidden">
+          <svg id="glassSideSvg" viewBox="0 0 820 310" class="w-full h-auto max-h-96 select-none" role="img" aria-label="長虹玻璃3D透視圖"></svg>
+        </div>
       </div>
     </section>
 
@@ -463,6 +516,117 @@
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
     </svg>
     <span id="toastMsg">已複製規格結果至剪貼簿！</span>
+  </div>
+
+  <!-- 新增：照片圖庫管理 Modal (玻璃圖片區 / 五金配件區共用) -->
+  <div
+    id="mediaModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-3 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <!-- Modal Header -->
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div id="mediaModalIconBox" class="w-9 h-9 rounded-xl bg-cyan-600 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="mediaModalTitle" class="font-bold text-base sm:text-lg">玻璃圖片區</h3>
+            <p id="mediaModalSubtitle" class="text-xs text-slate-400">照片將儲存於本機裝置，無網路也能隨時查閱</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeMediaModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 工具列與分頁切換 -->
+      <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <!-- 兩區快速切換 -->
+        <div class="inline-flex rounded-xl bg-slate-200/80 p-1">
+          <button
+            type="button"
+            id="modalTabGlass"
+            onclick="openMediaModal('glass')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-cyan-700 shadow-sm transition"
+          >
+            玻璃圖片區
+          </button>
+          <button
+            type="button"
+            id="modalTabHardware"
+            onclick="openMediaModal('hardware')"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition"
+          >
+            五金配件區
+          </button>
+        </div>
+
+        <!-- 上傳按鈕 -->
+        <div class="flex items-center gap-2">
+          <input
+            type="file"
+            id="mediaFileInput"
+            accept="image/*"
+            multiple
+            class="hidden"
+            onchange="handleMediaUpload(event)"
+          />
+          <button
+            type="button"
+            onclick="document.getElementById('mediaFileInput').click()"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition active:scale-95 flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>上傳 / 拍攝照片</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 照片網格列表 -->
+      <div class="p-5 overflow-y-auto flex-1 bg-slate-100/70">
+        <div id="mediaGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+
+        <!-- 空狀態提示 -->
+        <div id="mediaEmptyState" class="hidden py-14 text-center space-y-3">
+          <div class="w-16 h-16 rounded-2xl bg-slate-200/80 text-slate-400 mx-auto flex items-center justify-center">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <p id="mediaEmptyTitle" class="text-sm font-bold text-slate-700">尚未上傳任何照片</p>
+            <p class="text-xs text-slate-500 mt-1">點擊右上角「上傳 / 拍攝照片」即可新增樣品或現場照片</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 單張照片大圖預覽 Lightbox Modal -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4"
+    onclick="closeLightbox()"
+  >
+    <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between text-white mb-3 px-1">
+        <span id="lightboxCaption" class="font-bold text-sm sm:text-base truncate pr-4"></span>
+        <button type="button" onclick="closeLightbox()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+          關閉預覽 ✕
+        </button>
+      </div>
+      <img id="lightboxImg" src="" alt="大圖預覽" class="max-h-[78vh] w-auto rounded-xl shadow-2xl border border-slate-700 object-contain bg-slate-900" />
+    </div>
   </div>
 
   <!-- 手機安裝 App 與離線使用說明 Modal -->
@@ -493,7 +657,7 @@
       <div class="p-5 sm:p-6 space-y-4 text-sm text-slate-700 max-h-[80vh] overflow-y-auto">
         <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-emerald-900 text-xs sm:text-sm">
           <p class="font-bold mb-1">✓ 內建離線快取與自動記憶功能</p>
-          <p class="text-emerald-800">只要開啟過一次，系統會自動快取網頁與記憶您上次輸入的尺寸；在沒有網路的工地現場也能 100% 正常使用。</p>
+          <p class="text-emerald-800">只要開啟過一次，系統會自動快取網頁與記憶您上次輸入的尺寸；上傳的玻璃與五金照片也會安全儲存在本機中。</p>
         </div>
 
         <div class="space-y-3">
@@ -538,7 +702,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'door_screen_calc_state_v6';
+    const STORAGE_KEY = 'door_screen_calc_state_v10';
     const DEFAULTS = {
       A6: 3000,
       A4: 2400,
@@ -549,11 +713,13 @@
       B5: '計算屏風寬',
       C7: '同步連動',
       openingDir: 'both',
-      primarySide: 'outer' // 'outer' = 主扇在外（下方）, 'inner' = 主扇在內（上方）
+      primarySide: 'outer',
+      glassOrientation: 'outer'
     };
 
     let currentOpeningDir = DEFAULTS.openingDir;
     let currentPrimarySide = DEFAULTS.primarySide;
+    let currentGlassOrientation = DEFAULTS.glassOrientation;
     let cachedActiveDoorCount = 3;
     let cachedHasScreen = true;
 
@@ -594,6 +760,269 @@
 
     let latestSummaryText = '';
 
+    // ==========================================
+    // IndexedDB 本機離線照片資料庫 (玻璃圖片 / 五金配件)
+    // ==========================================
+    const DB_NAME = 'DoorScreenMediaDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'media_items';
+    let currentMediaCategory = 'glass';
+
+    function openMediaDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            store.createIndex('category', 'category', { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getAllMediaItems() {
+      try {
+        const db = await openMediaDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    async function saveMediaItem(item) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteMediaItem(id) {
+      const db = await openMediaDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // 自動壓縮圖片避免手機儲存空間暴增
+    function compressImageFile(file, maxDim = 1280, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function updateMediaBadges() {
+      const items = await getAllMediaItems();
+      const glassCount = items.filter(i => i.category === 'glass').length;
+      const hwCount = items.filter(i => i.category === 'hardware').length;
+
+      const badgeGlass = document.getElementById('badgeGlassCount');
+      const badgeHw = document.getElementById('badgeHardwareCount');
+
+      if (glassCount > 0) {
+        badgeGlass.textContent = glassCount;
+        badgeGlass.classList.remove('hidden');
+      } else {
+        badgeGlass.classList.add('hidden');
+      }
+
+      if (hwCount > 0) {
+        badgeHw.textContent = hwCount;
+        badgeHw.classList.remove('hidden');
+      } else {
+        badgeHw.classList.add('hidden');
+      }
+    }
+
+    async function openMediaModal(category) {
+      currentMediaCategory = category;
+      const modal = document.getElementById('mediaModal');
+      const title = document.getElementById('mediaModalTitle');
+      const subtitle = document.getElementById('mediaModalSubtitle');
+      const iconBox = document.getElementById('mediaModalIconBox');
+      const tabGlass = document.getElementById('modalTabGlass');
+      const tabHw = document.getElementById('modalTabHardware');
+
+      if (category === 'glass') {
+        title.textContent = '玻璃圖片區';
+        subtitle.textContent = '管理長虹玻璃、清玻、灰玻等樣品與實裝照片（本機離線儲存）';
+        iconBox.className = 'w-9 h-9 rounded-xl bg-cyan-600 flex items-center justify-center shrink-0';
+        tabGlass.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-cyan-700 shadow-sm transition';
+        tabHw.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      } else {
+        title.textContent = '五金配件區';
+        subtitle.textContent = '管理軌道、吊輪、緩衝器、把手等五金配件照片（本機離線儲存）';
+        iconBox.className = 'w-9 h-9 rounded-xl bg-amber-600 flex items-center justify-center shrink-0';
+        tabHw.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-amber-700 shadow-sm transition';
+        tabGlass.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      await renderMediaGrid();
+    }
+
+    function closeMediaModal() {
+      const modal = document.getElementById('mediaModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function handleMediaUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      showToast(`正在處理 ${files.length} 張照片...`);
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImageFile(file);
+          const cleanName = file.name.replace(/\.[^/.]+$/, '') || (currentMediaCategory === 'glass' ? '玻璃樣品' : '五金配件');
+          const item = {
+            id: 'media_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            category: currentMediaCategory,
+            name: cleanName,
+            dataUrl: dataUrl,
+            createdAt: new Date().toLocaleDateString('zh-TW')
+          };
+          await saveMediaItem(item);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      event.target.value = '';
+      await renderMediaGrid();
+      await updateMediaBadges();
+      showToast('照片已成功儲存至本機！');
+    }
+
+    async function renameMediaItem(id, newName) {
+      const items = await getAllMediaItems();
+      const target = items.find(i => i.id === id);
+      if (target) {
+        target.name = newName.trim() || '未命名照片';
+        await saveMediaItem(target);
+        showToast('已更新名稱備註');
+      }
+    }
+
+    async function removeMediaItem(id) {
+      if (!confirm('確定要刪除這張照片嗎？')) return;
+      await deleteMediaItem(id);
+      await renderMediaGrid();
+      await updateMediaBadges();
+      showToast('已刪除照片');
+    }
+
+    function openLightbox(dataUrl, caption) {
+      document.getElementById('lightboxImg').src = dataUrl;
+      document.getElementById('lightboxCaption').textContent = caption;
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightboxModal');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+      document.getElementById('lightboxImg').src = '';
+    }
+
+    async function renderMediaGrid() {
+      const grid = document.getElementById('mediaGrid');
+      const emptyState = document.getElementById('mediaEmptyState');
+      const emptyTitle = document.getElementById('mediaEmptyTitle');
+
+      const allItems = await getAllMediaItems();
+      const filtered = allItems
+        .filter(item => item.category === currentMediaCategory)
+        .reverse();
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyTitle.textContent = currentMediaCategory === 'glass'
+          ? '「玻璃圖片區」尚未上傳任何照片'
+          : '「五金配件區」尚未上傳任何照片';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const safeName = item.name.replace(/"/g, '&quot;');
+        return `
+          <div class="bg-white rounded-xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col group">
+            <div class="relative aspect-square bg-slate-900 overflow-hidden cursor-zoom-in" onclick="openLightbox('${item.dataUrl}', '${safeName}')">
+              <img src="${item.dataUrl}" alt="${safeName}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <button
+                type="button"
+                onclick="event.stopPropagation(); removeMediaItem('${item.id}')"
+                title="刪除照片"
+                class="absolute top-2 right-2 w-7 h-7 rounded-lg bg-slate-900/75 hover:bg-rose-600 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+            <div class="p-2.5 flex flex-col gap-1 bg-white">
+              <input
+                type="text"
+                value="${safeName}"
+                onchange="renameMediaItem('${item.id}', this.value)"
+                placeholder="輸入規格或名稱..."
+                class="w-full text-xs font-bold text-slate-800 bg-slate-50 hover:bg-slate-100 focus:bg-white px-2 py-1 rounded border border-transparent focus:border-blue-500 outline-none transition"
+              />
+              <span class="text-[10px] text-slate-400 px-2">${item.createdAt}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 核心尺寸計算與 3D / 俯視示意圖繪製
+    // ==========================================
     function calculateAll() {
       const A6 = parseFloat(elA6.value) || 0;
       const A4 = parseFloat(elA4.value) || 0;
@@ -623,6 +1052,7 @@
         cachedActiveDoorCount = 0;
         cachedHasScreen = false;
         drawOpeningDirectionDiagram();
+        drawGlassSideDiagram();
         return;
       }
 
@@ -633,6 +1063,7 @@
         cachedActiveDoorCount = 0;
         cachedHasScreen = false;
         drawOpeningDirectionDiagram();
+        drawGlassSideDiagram();
         return;
       }
 
@@ -685,17 +1116,20 @@
       cachedActiveDoorCount = divisorA8;
       cachedHasScreen = isCalcScreen;
       drawOpeningDirectionDiagram();
+      drawGlassSideDiagram();
 
       saveStateToStorage({
         A6, A4, A3, B2, B3, B10, B5, C7,
         openingDir: currentOpeningDir,
-        primarySide: currentPrimarySide
+        primarySide: currentPrimarySide,
+        glassOrientation: currentGlassOrientation
       });
 
       const dirLabel = currentOpeningDir === 'left'
         ? '左拉：左向右關'
         : (currentOpeningDir === 'right' ? '右拉：右向左關' : '雙向對照');
       const primaryLabel = currentPrimarySide === 'outer' ? '主扇在外' : '主扇在內';
+      const glassLabel = currentGlassOrientation === 'outer' ? '凸面朝外' : '凸面朝內';
 
       latestSummaryText = [
         '【門扇與屏風規格計算結果】',
@@ -707,6 +1141,7 @@
         `・屏風寬計算：${B5}`,
         `・軌道與連動：${A3} / ${C7}`,
         `・開向與主扇：${dirLabel} / ${primaryLabel}`,
+        `・長虹玻璃面向：${glassLabel}`,
         '------------------------',
         `▶ 單片門扇寬：${A8} mm`,
         `▶ 屏風寬：${A12} mm`,
@@ -714,47 +1149,119 @@
       ].join('\n');
     }
 
-    /**
-     * 切換主扇位置（'outer': 主扇在外, 'inner': 主扇在內）
-     */
+    function switchMainTab(tabName) {
+      const btnPlan = document.getElementById('mainTabPlan');
+      const btnGlass = document.getElementById('mainTabGlass');
+      const sectionPlan = document.getElementById('sectionPlanView');
+      const sectionGlass = document.getElementById('sectionGlassView');
+
+      const activeClass = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-blue-700 shadow-sm transition flex items-center gap-1.5';
+      const inactiveClass = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5';
+
+      if (tabName === 'plan') {
+        btnPlan.className = activeClass;
+        btnGlass.className = inactiveClass;
+        sectionPlan.classList.remove('hidden');
+        sectionGlass.classList.add('hidden');
+      } else {
+        btnGlass.className = activeClass;
+        btnPlan.className = inactiveClass;
+        sectionGlass.classList.remove('hidden');
+        sectionPlan.classList.add('hidden');
+        drawGlassSideDiagram();
+      }
+    }
+
     function setPrimarySide(side) {
       currentPrimarySide = side;
-      const btnOuter = document.getElementById('btnPrimaryOuter');
-      const btnInner = document.getElementById('btnPrimaryInner');
-
-      const activeClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-blue-700 shadow-sm transition';
-      const inactiveClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-
-      btnOuter.className = side === 'outer' ? activeClass : inactiveClass;
-      btnInner.className = side === 'inner' ? activeClass : inactiveClass;
-
+      document.getElementById('btnPrimaryOuter').className = side === 'outer' ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-sm transition' : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('btnPrimaryInner').className = side === 'inner' ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-sm transition' : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
       calculateAll();
     }
 
-    /**
-     * 設定開向模式並更新按鈕樣式與示意圖
-     */
     function setOpeningDirection(dir) {
       currentOpeningDir = dir;
-      const btnBoth = document.getElementById('btnDirBoth');
-      const btnLeft = document.getElementById('btnDirLeft');
-      const btnRight = document.getElementById('btnDirRight');
-
-      const activeClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
-      const inactiveClass = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
-
-      btnBoth.className = dir === 'both' ? activeClass : inactiveClass;
-      btnLeft.className = dir === 'left' ? activeClass : inactiveClass;
-      btnRight.className = dir === 'right' ? activeClass : inactiveClass;
-
+      document.getElementById('btnDirBoth').className = dir === 'both' ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition' : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('btnDirLeft').className = dir === 'left' ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition' : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('btnDirRight').className = dir === 'right' ? 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition' : 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
       calculateAll();
     }
 
-    /**
-     * 繪製開向示意圖（含「內 / 外」標示、主扇在內或在外位置切換）
-     */
+    function setGlassOrientation(orientation) {
+      currentGlassOrientation = orientation;
+      document.getElementById('btnGlassOuter').className = orientation === 'outer' ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-sm transition' : 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      document.getElementById('btnGlassInner').className = orientation === 'inner' ? 'px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-sm transition' : 'px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+      calculateAll();
+    }
+
+    function drawGlassSideDiagram() {
+      const svg = document.getElementById('glassSideSvg');
+      if (!svg) return;
+      const isOuter = (currentGlassOrientation === 'outer');
+
+      let content = `
+        <defs>
+          <linearGradient id="glassRibGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+            <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.75" />
+            <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.95" />
+          </linearGradient>
+        </defs>
+
+        <rect x="15" y="15" width="790" height="280" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+
+        <g transform="translate(140, 25)">
+          <path d="M 60,30 L 460,30 L 460,210 L 60,210 Z" fill="#334155" stroke="#1e293b" stroke-width="2" />
+          <path d="M 460,30 L 500,60 L 500,240 L 460,210 Z" fill="#64748b" stroke="#334155" stroke-width="2" />
+          <path d="M 60,210 L 460,210 L 500,240 L 100,240 Z" fill="#475569" stroke="#334155" stroke-width="2" />
+          <rect x="80" y="50" width="360" height="140" rx="4" fill="#0f172a" stroke="#020617" stroke-width="3" />
+          <rect x="92" y="62" width="336" height="116" fill="url(#glassRibGrad)" stroke="#38bdf8" stroke-width="1.5" />
+      `;
+
+      const textureLabel = isOuter ? '2. 長虹玻璃 (凸面波紋朝外側)' : '2. 長虹玻璃 (凸面波紋朝內側)';
+      for (let rx = 102; rx < 418; rx += 14) {
+        content += `
+          <path d="M ${rx},62 Q ${rx + 7},120 ${rx},178" fill="none" stroke="#0284c7" stroke-width="1.8" opacity="0.85" />
+          <line x1="${rx + 4}" y1="62" x2="${rx + 4}" y2="178" stroke="#ffffff" stroke-width="1.2" opacity="0.6" />
+        `;
+      }
+
+      const arrowColor = isOuter ? '#2563eb' : '#dc2626';
+
+      content += `
+          <ellipse cx="250" cy="120" rx="60" ry="30" fill="#ffffff" opacity="0.35" />
+        </g>
+
+        <line x1="280" y1="85" x2="160" y2="45" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle cx="160" cy="45" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+        <text x="160" y="49" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">1</text>
+        <rect x="45" y="30" width="140" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="55" y="49" fill="#1e293b" font-size="11" font-weight="700">1. Anodized 鋁合金框</text>
+
+        <line x1="430" y1="160" x2="620" y2="90" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle cx="620" cy="90" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+        <text x="620" y="94" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">2</text>
+        <rect x="635" y="75" width="160" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="645" y="94" fill="#0284c7" font-size="11" font-weight="700">${textureLabel}</text>
+
+        <line x1="320" y1="230" x2="620" y2="200" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" />
+        <circle cx="620" cy="200" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+        <text x="620" y="204" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">3</text>
+        <rect x="635" y="185" width="160" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+        <text x="645" y="204" fill="#1e293b" font-size="11" font-weight="700">3. Fluted Glass 門扇系統</text>
+
+        <rect x="240" y="260" width="340" height="30" rx="6" fill="${isOuter ? '#eff6ff' : '#fef2f2'}" stroke="${isOuter ? '#bfdbfe' : '#fecaca'}" stroke-width="1.5" />
+        <text x="410" y="279" text-anchor="middle" fill="${arrowColor}" font-size="12" font-weight="700">
+          目前狀態：${isOuter ? '長虹玻璃凸面朝外（室外側波紋質感）' : '長虹玻璃凸面朝內（室內側波紋質感）'}
+        </text>
+      `;
+
+      svg.innerHTML = content;
+    }
+
     function drawOpeningDirectionDiagram() {
       const svg = document.getElementById('openingDirectionSvg');
+      if (!svg) return;
       const count = cachedActiveDoorCount > 0 ? cachedActiveDoorCount : 3;
       const isPrimaryInner = (currentPrimarySide === 'inner');
 
@@ -765,24 +1272,21 @@
         const stepX = 6 * scale;
         const postW = 24 * scale;
         const postH = Math.max(95 * scale, (count * (panelH + panelGapY) + 34 * scale));
-        const startY = 58; // 留出上方「內」字空間
+        const startY = 58;
 
         let groupSvg = '';
 
-        // 綠色牆柱 / 固定端
         const postX = side === 'left'
           ? centerX - (panelW / 2 + postW + (count - 1) * stepX * 0.5)
           : centerX + (panelW / 2 + (count - 1) * stepX * 0.5);
 
         const groupCenterX = postX + postW / 2 + (side === 'left' ? panelW / 2 : -panelW / 2);
 
-        // 上方「內」方位標示
         groupSvg += `
           <rect x="${groupCenterX - 24}" y="10" width="48" height="24" rx="6" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.2" />
           <text x="${groupCenterX}" y="27" text-anchor="middle" fill="#dc2626" font-size="14" font-weight="800">內</text>
         `;
 
-        // 綠色牆柱
         groupSvg += `
           <rect x="${postX}" y="${startY}" width="${postW}" height="${postH}" fill="#16a34a" rx="2" />
           <text x="${postX + postW / 2}" y="${startY - 7}" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">
@@ -790,14 +1294,10 @@
           </text>
         `;
 
-        // 繪製疊合門片（由上「內」到下「外」共 count 排）
         const stackStartY = startY + (postH - (count * panelH + (count - 1) * panelGapY)) / 2;
 
         for (let i = 0; i < count; i++) {
-          // i = 0 是最上方（靠近「內」），i = count - 1 是最下方（靠近「外」）
           const isPrimary = isPrimaryInner ? (i === 0) : (i === count - 1);
-
-          // 階梯錯位方向：主扇永遠延伸最遠（拉出最前頭），其餘連動扇往固定端階梯收疊
           const stepIndex = isPrimaryInner ? (count - 1 - i) : i;
 
           const y = stackStartY + i * (panelH + panelGapY);
@@ -809,7 +1309,6 @@
           const strokeColor = isPrimary ? '#0284c7' : '#1e293b';
           const strokeWidth = isPrimary ? '1.8' : '0.8';
 
-          // 門扇編號：主扇為第一扇，依序往另一側編號
           const doorNumber = isPrimaryInner ? (i + 1) : (count - i);
           const labelText = isPrimary ? '第一扇 主扇' : `門扇 ${doorNumber}`;
           const textColor = isPrimary ? '#0f172a' : '#e2e8f0';
@@ -822,7 +1321,6 @@
           `;
         }
 
-        // 紫色關門方向箭頭
         const arrowY = startY + postH + 16;
         const arrowLen = panelW * 0.85;
         const arrowStartX = side === 'left' ? postX + postW + 14 : postX - 14;
@@ -841,7 +1339,6 @@
           `;
         }
 
-        // 開向說明文字
         const captionText = side === 'left' ? '左拉：左向右關' : '右拉：右向左關';
         groupSvg += `
           <text x="${groupCenterX}" y="${arrowY + 24}" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">
@@ -849,7 +1346,6 @@
           </text>
         `;
 
-        // 下方「外」方位標示
         const outerBadgeY = arrowY + 34;
         groupSvg += `
           <rect x="${groupCenterX - 24}" y="${outerBadgeY}" width="48" height="24" rx="6" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.2" />
@@ -910,6 +1406,7 @@
 
     function drawSchematic(A6, A4, A12, A8, doorCount, hasScreen) {
       const svg = document.getElementById('schematicSvg');
+      if (!svg) return;
       const activeDoorCount = hasScreen ? Math.max(0, doorCount - 1) : Math.max(0, doorCount);
       const totalPanels = (hasScreen ? 1 : 0) + activeDoorCount;
 
@@ -1042,8 +1539,11 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
       currentOpeningDir = DEFAULTS.openingDir;
       currentPrimarySide = DEFAULTS.primarySide;
+      currentGlassOrientation = DEFAULTS.glassOrientation;
       setPrimarySide(DEFAULTS.primarySide);
       setOpeningDirection(DEFAULTS.openingDir);
+      setGlassOrientation(DEFAULTS.glassOrientation);
+      switchMainTab('plan');
       showToast('已重設為預設尺寸參數');
     }
 
@@ -1064,12 +1564,9 @@
         if (saved.B10 !== undefined) elB10.value = saved.B10;
         if (saved.B5 !== undefined) elB5.value = saved.B5;
         if (saved.C7 !== undefined) elC7.value = saved.C7;
-        if (saved.openingDir !== undefined) {
-          currentOpeningDir = saved.openingDir;
-        }
-        if (saved.primarySide !== undefined) {
-          currentPrimarySide = saved.primarySide;
-        }
+        if (saved.openingDir !== undefined) currentOpeningDir = saved.openingDir;
+        if (saved.primarySide !== undefined) currentPrimarySide = saved.primarySide;
+        if (saved.glassOrientation !== undefined) currentGlassOrientation = saved.glassOrientation;
       } catch (e) {}
     }
 
@@ -1101,7 +1598,7 @@
 
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
           const swCode = `
-            const CACHE_NAME = 'door-calc-offline-v6';
+            const CACHE_NAME = 'door-calc-offline-v10';
             self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll([self.location.href]).catch(() => {}))); });
             self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
             self.addEventListener('fetch', (e) => {
@@ -1126,6 +1623,9 @@
     document.getElementById('btnConfirmModal').addEventListener('click', () => { installModal.classList.add('hidden'); installModal.classList.remove('flex'); });
     installModal.addEventListener('click', (e) => { if (e.target === installModal) { installModal.classList.add('hidden'); installModal.classList.remove('flex'); } });
 
+    const mediaModal = document.getElementById('mediaModal');
+    mediaModal.addEventListener('click', (e) => { if (e.target === mediaModal) closeMediaModal(); });
+
     const btnToggleDetails = document.getElementById('btnToggleDetails');
     const detailsContent = document.getElementById('detailsContent');
     const chevronDetails = document.getElementById('chevronDetails');
@@ -1139,6 +1639,10 @@
       initStandalonePWA();
       setPrimarySide(currentPrimarySide);
       setOpeningDirection(currentOpeningDir);
+      setGlassOrientation(currentGlassOrientation);
+      switchMainTab('plan');
+      calculateAll();
+      updateMediaBadges();
     });
   </script>
 </body>
