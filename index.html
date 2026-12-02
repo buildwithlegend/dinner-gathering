@@ -55,13 +55,13 @@
       </div>
 
       <!-- 操作按鈕群組 -->
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- 新增：玻璃圖片區按鈕 -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- 1. 玻璃圖片區按鈕 -->
         <button
           id="btnGlassGallery"
           type="button"
           onclick="openMediaModal('glass')"
-          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -70,12 +70,12 @@
           <span id="badgeGlassCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-500/30">0</span>
         </button>
 
-        <!-- 新增：五金配件區按鈕 -->
+        <!-- 2. 五金配件區按鈕 -->
         <button
           id="btnHardwareGallery"
           type="button"
           onclick="openMediaModal('hardware')"
-          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -85,10 +85,38 @@
           <span id="badgeHardwareCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-500/30">0</span>
         </button>
 
+        <!-- 3. 新增：電動門開關方式按鈕 -->
+        <button
+          id="btnElectricGallery"
+          type="button"
+          onclick="openMediaModal('electric')"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-violet-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>電動門開關方式</span>
+          <span id="badgeElectricCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-violet-500/20 text-violet-200 border border-violet-500/30">0</span>
+        </button>
+
+        <!-- 4. 新增：開槽尺寸區按鈕 -->
+        <button
+          id="btnGrooveGallery"
+          type="button"
+          onclick="openMediaModal('groove')"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+          </svg>
+          <span>開槽尺寸區</span>
+          <span id="badgeGrooveCount" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-200 border border-rose-500/30">0</span>
+        </button>
+
         <button
           id="btnInstallGuide"
           type="button"
-          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
@@ -99,7 +127,7 @@
         <button
           id="btnReset"
           type="button"
-          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition active:scale-95 flex items-center gap-1.5"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -111,7 +139,7 @@
         <button
           id="btnCopy"
           type="button"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition active:scale-95 flex items-center gap-1.5"
+          class="px-3 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition active:scale-95 flex items-center gap-1.5"
         >
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -518,7 +546,7 @@
     <span id="toastMsg">已複製規格結果至剪貼簿！</span>
   </div>
 
-  <!-- 新增：照片圖庫管理 Modal (玻璃圖片區 / 五金配件區共用) -->
+  <!-- 照片圖庫管理 Modal (玻璃圖片區 / 五金配件區 / 電動門開關方式 / 開槽尺寸區 共用) -->
   <div
     id="mediaModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-3 sm:p-4"
@@ -546,15 +574,15 @@
         </button>
       </div>
 
-      <!-- 工具列與分頁切換 -->
+      <!-- 工具列與四區分頁切換 -->
       <div class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <!-- 兩區快速切換 -->
-        <div class="inline-flex rounded-xl bg-slate-200/80 p-1">
+        <!-- 四區快速切換 -->
+        <div class="inline-flex flex-wrap rounded-xl bg-slate-200/80 p-1 gap-1">
           <button
             type="button"
             id="modalTabGlass"
             onclick="openMediaModal('glass')"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-cyan-700 shadow-sm transition"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-cyan-700 shadow-sm transition"
           >
             玻璃圖片區
           </button>
@@ -562,9 +590,25 @@
             type="button"
             id="modalTabHardware"
             onclick="openMediaModal('hardware')"
-            class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition"
           >
             五金配件區
+          </button>
+          <button
+            type="button"
+            id="modalTabElectric"
+            onclick="openMediaModal('electric')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition"
+          >
+            電動門開關方式
+          </button>
+          <button
+            type="button"
+            id="modalTabGroove"
+            onclick="openMediaModal('groove')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition"
+          >
+            開槽尺寸區
           </button>
         </div>
 
@@ -657,7 +701,7 @@
       <div class="p-5 sm:p-6 space-y-4 text-sm text-slate-700 max-h-[80vh] overflow-y-auto">
         <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-emerald-900 text-xs sm:text-sm">
           <p class="font-bold mb-1">✓ 內建離線快取與自動記憶功能</p>
-          <p class="text-emerald-800">只要開啟過一次，系統會自動快取網頁與記憶您上次輸入的尺寸；上傳的玻璃與五金照片也會安全儲存在本機中。</p>
+          <p class="text-emerald-800">只要開啟過一次，系統會自動快取網頁與記憶您上次輸入的尺寸；上傳的各類照片也會安全儲存在本機中。</p>
         </div>
 
         <div class="space-y-3">
@@ -702,7 +746,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'door_screen_calc_state_v10';
+    const STORAGE_KEY = 'door_screen_calc_state_v11';
     const DEFAULTS = {
       A6: 3000,
       A4: 2400,
@@ -761,12 +805,47 @@
     let latestSummaryText = '';
 
     // ==========================================
-    // IndexedDB 本機離線照片資料庫 (玻璃圖片 / 五金配件)
+    // IndexedDB 本機離線照片資料庫 (4大分類管理)
     // ==========================================
     const DB_NAME = 'DoorScreenMediaDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'media_items';
     let currentMediaCategory = 'glass';
+
+    const MEDIA_CATEGORIES = {
+      glass: {
+        title: '玻璃圖片區',
+        subtitle: '管理長虹玻璃、清玻、灰玻等樣品與實裝照片（本機離線儲存）',
+        iconBg: 'bg-cyan-600',
+        activeTabText: 'text-cyan-700',
+        defaultLabel: '玻璃樣品',
+        emptyText: '「玻璃圖片區」尚未上傳任何照片'
+      },
+      hardware: {
+        title: '五金配件區',
+        subtitle: '管理軌道、吊輪、緩衝器、把手等五金配件照片（本機離線儲存）',
+        iconBg: 'bg-amber-600',
+        activeTabText: 'text-amber-700',
+        defaultLabel: '五金配件',
+        emptyText: '「五金配件區」尚未上傳任何照片'
+      },
+      electric: {
+        title: '電動門開關方式',
+        subtitle: '管理感應器、無線按壓開關、遙控器與接線方式照片（本機離線儲存）',
+        iconBg: 'bg-violet-600',
+        activeTabText: 'text-violet-700',
+        defaultLabel: '電動門開關',
+        emptyText: '「電動門開關方式」尚未上傳任何照片'
+      },
+      groove: {
+        title: '開槽尺寸區',
+        subtitle: '管理天花板預留槽、嵌入軌道與地輪開槽尺寸圖照片（本機離線儲存）',
+        iconBg: 'bg-rose-600',
+        activeTabText: 'text-rose-700',
+        defaultLabel: '開槽尺寸圖',
+        emptyText: '「開槽尺寸區」尚未上傳任何照片'
+      }
+    };
 
     function openMediaDB() {
       return new Promise((resolve, reject) => {
@@ -818,7 +897,6 @@
       });
     }
 
-    // 自動壓縮圖片避免手機儲存空間暴增
     function compressImageFile(file, maxDim = 1280, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -853,49 +931,60 @@
 
     async function updateMediaBadges() {
       const items = await getAllMediaItems();
-      const glassCount = items.filter(i => i.category === 'glass').length;
-      const hwCount = items.filter(i => i.category === 'hardware').length;
+      const counts = {
+        glass: items.filter(i => i.category === 'glass').length,
+        hardware: items.filter(i => i.category === 'hardware').length,
+        electric: items.filter(i => i.category === 'electric').length,
+        groove: items.filter(i => i.category === 'groove').length
+      };
 
-      const badgeGlass = document.getElementById('badgeGlassCount');
-      const badgeHw = document.getElementById('badgeHardwareCount');
+      const badgeMap = {
+        glass: document.getElementById('badgeGlassCount'),
+        hardware: document.getElementById('badgeHardwareCount'),
+        electric: document.getElementById('badgeElectricCount'),
+        groove: document.getElementById('badgeGrooveCount')
+      };
 
-      if (glassCount > 0) {
-        badgeGlass.textContent = glassCount;
-        badgeGlass.classList.remove('hidden');
-      } else {
-        badgeGlass.classList.add('hidden');
-      }
-
-      if (hwCount > 0) {
-        badgeHw.textContent = hwCount;
-        badgeHw.classList.remove('hidden');
-      } else {
-        badgeHw.classList.add('hidden');
-      }
+      Object.keys(badgeMap).forEach(key => {
+        const el = badgeMap[key];
+        if (!el) return;
+        if (counts[key] > 0) {
+          el.textContent = counts[key];
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
     }
 
     async function openMediaModal(category) {
       currentMediaCategory = category;
+      const cfg = MEDIA_CATEGORIES[category] || MEDIA_CATEGORIES.glass;
       const modal = document.getElementById('mediaModal');
       const title = document.getElementById('mediaModalTitle');
       const subtitle = document.getElementById('mediaModalSubtitle');
       const iconBox = document.getElementById('mediaModalIconBox');
-      const tabGlass = document.getElementById('modalTabGlass');
-      const tabHw = document.getElementById('modalTabHardware');
 
-      if (category === 'glass') {
-        title.textContent = '玻璃圖片區';
-        subtitle.textContent = '管理長虹玻璃、清玻、灰玻等樣品與實裝照片（本機離線儲存）';
-        iconBox.className = 'w-9 h-9 rounded-xl bg-cyan-600 flex items-center justify-center shrink-0';
-        tabGlass.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-cyan-700 shadow-sm transition';
-        tabHw.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-      } else {
-        title.textContent = '五金配件區';
-        subtitle.textContent = '管理軌道、吊輪、緩衝器、把手等五金配件照片（本機離線儲存）';
-        iconBox.className = 'w-9 h-9 rounded-xl bg-amber-600 flex items-center justify-center shrink-0';
-        tabHw.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-amber-700 shadow-sm transition';
-        tabGlass.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
-      }
+      title.textContent = cfg.title;
+      subtitle.textContent = cfg.subtitle;
+      iconBox.className = `w-9 h-9 rounded-xl ${cfg.iconBg} flex items-center justify-center shrink-0`;
+
+      const tabs = {
+        glass: document.getElementById('modalTabGlass'),
+        hardware: document.getElementById('modalTabHardware'),
+        electric: document.getElementById('modalTabElectric'),
+        groove: document.getElementById('modalTabGroove')
+      };
+
+      Object.keys(tabs).forEach(key => {
+        const btn = tabs[key];
+        if (!btn) return;
+        if (key === category) {
+          btn.className = `px-3 py-1.5 rounded-lg text-xs font-bold bg-white ${MEDIA_CATEGORIES[key].activeTabText} shadow-sm transition`;
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+        }
+      });
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -912,11 +1001,12 @@
       const files = Array.from(event.target.files || []);
       if (!files.length) return;
 
+      const cfg = MEDIA_CATEGORIES[currentMediaCategory] || MEDIA_CATEGORIES.glass;
       showToast(`正在處理 ${files.length} 張照片...`);
       for (const file of files) {
         try {
           const dataUrl = await compressImageFile(file);
-          const cleanName = file.name.replace(/\.[^/.]+$/, '') || (currentMediaCategory === 'glass' ? '玻璃樣品' : '五金配件');
+          const cleanName = file.name.replace(/\.[^/.]+$/, '') || cfg.defaultLabel;
           const item = {
             id: 'media_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
             category: currentMediaCategory,
@@ -972,6 +1062,7 @@
       const grid = document.getElementById('mediaGrid');
       const emptyState = document.getElementById('mediaEmptyState');
       const emptyTitle = document.getElementById('mediaEmptyTitle');
+      const cfg = MEDIA_CATEGORIES[currentMediaCategory] || MEDIA_CATEGORIES.glass;
 
       const allItems = await getAllMediaItems();
       const filtered = allItems
@@ -980,9 +1071,7 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
-        emptyTitle.textContent = currentMediaCategory === 'glass'
-          ? '「玻璃圖片區」尚未上傳任何照片'
-          : '「五金配件區」尚未上傳任何照片';
+        emptyTitle.textContent = cfg.emptyText;
         emptyState.classList.remove('hidden');
         return;
       }
@@ -1598,7 +1687,7 @@
 
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
           const swCode = `
-            const CACHE_NAME = 'door-calc-offline-v10';
+            const CACHE_NAME = 'door-calc-offline-v11';
             self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll([self.location.href]).catch(() => {}))); });
             self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
             self.addEventListener('fetch', (e) => {
