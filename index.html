@@ -43,11 +43,11 @@
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <h1 class="text-base sm:text-xl font-bold tracking-tight">門扇與屏風尺寸計算器</h1>
-            <span id="offlineStatusPill" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              離線可用
+            <span id="cloudStatusPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30">
+              <span id="cloudStatusDot" class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              <span id="cloudStatusText">雲端同步</span>
             </span>
           </div>
           <p class="text-xs text-slate-400">Door &amp; Screen Hardware Sizing Calculator</p>
@@ -564,7 +564,7 @@
           </div>
           <div>
             <h3 id="mediaModalTitle" class="font-bold text-base sm:text-lg">玻璃圖片區</h3>
-            <p id="mediaModalSubtitle" class="text-xs text-slate-400">照片將儲存於本機裝置；刪除或更名需輸入管理密碼</p>
+            <p id="mediaModalSubtitle" class="text-xs text-slate-400">照片同步至雲端供大家瀏覽；刪除或更名需輸入管理密碼</p>
           </div>
         </div>
         <button type="button" onclick="closeMediaModal()" class="text-slate-400 hover:text-white p-1.5 rounded-lg transition">
@@ -612,6 +612,17 @@
         </div>
 
         <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="refreshMediaFromCloud(true)"
+            class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700 transition flex items-center gap-1"
+            title="重新同步雲端照片"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>同步</span>
+          </button>
           <input
             type="file"
             id="mediaFileInput"
@@ -654,7 +665,7 @@
     </div>
   </div>
 
-  <!-- 新增：密碼驗證 Modal（刪除照片 / 變更照片名稱用） -->
+  <!-- 密碼驗證 Modal（刪除照片 / 變更照片名稱用） -->
   <div
     id="authPasswordModal"
     class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4"
@@ -736,7 +747,7 @@
     </div>
   </div>
 
-  <!-- 手機安裝 App 與離線使用說明 Modal -->
+  <!-- 手機安裝 App 與雲端使用說明 Modal -->
   <div
     id="installModal"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4"
@@ -752,7 +763,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
             </svg>
           </div>
-          <h3 id="installModalTitle" class="font-bold text-base sm:text-lg">如何把計算器變成離線手機 App？</h3>
+          <h3 id="installModalTitle" class="font-bold text-base sm:text-lg">如何把計算器变成手機 App 並分享給大家？</h3>
         </div>
         <button id="btnCloseModal" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -762,19 +773,19 @@
       </div>
 
       <div class="p-5 sm:p-6 space-y-4 text-sm text-slate-700 max-h-[80vh] overflow-y-auto">
-        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-emerald-900 text-xs sm:text-sm">
-          <p class="font-bold mb-1">✓ 內建離線快取與自動記憶功能</p>
-          <p class="text-emerald-800">只要開啟過一次，系統會自動快取網頁與記憶您上次輸入的尺寸；上傳的各類照片也會安全儲存在本機中。</p>
+        <div class="rounded-xl bg-sky-50 border border-sky-200 p-3.5 text-sky-900 text-xs sm:text-sm">
+          <p class="font-bold mb-1">✓ 已串接 Firebase Cloud Firestore 雲端資料庫</p>
+          <p class="text-sky-800">上傳的玻璃、五金、電動門開關與開槽尺寸照片會同步至雲端，只要將網頁部署到網址分享給大家，所有人都能看到最新照片；同時保留本機快取備援。</p>
         </div>
 
         <div class="space-y-3">
           <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70">
             <h4 class="font-bold text-slate-900 flex items-center gap-2 mb-1.5">
               <span class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs">步驟 1</span>
-              將此 HTML 檔案轉為網頁連結
+              將此 HTML 檔案部署為公開網址
             </h4>
             <p class="text-xs text-slate-600 leading-relaxed">
-              將下載的 <code class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800 font-mono">INDEX.html</code> 上傳至免費靜態空間，即可獲得一組專屬網址。
+              將 <code class="bg-slate-200 px-1.5 py-0.5 rounded text-slate-800 font-mono">INDEX.html</code> 上傳至免費靜態空間（如 GitHub Pages、Cloudflare Pages、Netlify），把網址傳給大家即可共同查看。
             </p>
           </div>
 
@@ -808,9 +819,61 @@
     </div>
   </div>
 
+  <!-- Firebase SDK (v10 compat 方便單一 HTML 檔直接呼叫) -->
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+
   <script>
-    const STORAGE_KEY = 'door_screen_calc_state_v12';
+    const STORAGE_KEY = 'door_screen_calc_state_v13';
     const MEDIA_ADMIN_PASSWORD = '741082503410';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDfEnsCez2ywbt0NQ4jPBUUr8oAIcIwyA0",
+      authDomain: "account-management-dashb-b4373.firebaseapp.com",
+      databaseURL: "https://account-management-dashb-b4373-default-rtdb.firebaseio.com",
+      projectId: "account-management-dashb-b4373",
+      storageBucket: "account-management-dashb-b4373.firebasestorage.app",
+      messagingSenderId: "294482078870",
+      appId: "1:294482078870:web:f75ff744e13f8f5c5f26b7",
+      measurementId: "G-9JHT96DE94"
+    };
+
+    let firestoreDb = null;
+    const FIRESTORE_COLLECTION = 'door_screen_media';
+
+    function initFirebaseCloud() {
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        firestoreDb = firebase.firestore();
+        setCloudStatus('cloud', '雲端同步');
+        return true;
+      } catch (err) {
+        console.error('Firebase 初始化失敗:', err);
+        setCloudStatus('offline', '本機快取');
+        return false;
+      }
+    }
+
+    function setCloudStatus(mode, label) {
+      const dot = document.getElementById('cloudStatusDot');
+      const text = document.getElementById('cloudStatusText');
+      const pill = document.getElementById('cloudStatusPill');
+      if (!dot || !text || !pill) return;
+
+      text.textContent = label;
+      if (mode === 'cloud') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/20 text-sky-300 border border-sky-500/30';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400';
+      } else if (mode === 'syncing') {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+      } else {
+        pill.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+      }
+    }
 
     const DEFAULTS = {
       A6: 3000,
@@ -915,17 +978,18 @@
     }
 
     // ==========================================
-    // IndexedDB 本機離線照片資料庫 (4大分類管理)
+    // 雲端 Firestore + 本機 IndexedDB 快取管理
     // ==========================================
     const DB_NAME = 'DoorScreenMediaDB';
     const DB_VERSION = 1;
     const STORE_NAME = 'media_items';
     let currentMediaCategory = 'glass';
+    let inMemoryMediaCache = [];
 
     const MEDIA_CATEGORIES = {
       glass: {
         title: '玻璃圖片區',
-        subtitle: '管理長虹玻璃、清玻、灰玻等樣品與實裝照片（刪除或更名需密碼）',
+        subtitle: '照片同步至雲端供大家瀏覽；刪除或更名需輸入管理密碼',
         iconBg: 'bg-cyan-600',
         activeTabText: 'text-cyan-700',
         defaultLabel: '玻璃樣品',
@@ -933,7 +997,7 @@
       },
       hardware: {
         title: '五金配件區',
-        subtitle: '管理軌道、吊輪、緩衝器、把手等五金配件照片（刪除或更名需密碼）',
+        subtitle: '照片同步至雲端供大家瀏覽；刪除或更名需輸入管理密碼',
         iconBg: 'bg-amber-600',
         activeTabText: 'text-amber-700',
         defaultLabel: '五金配件',
@@ -941,7 +1005,7 @@
       },
       electric: {
         title: '電動門開關方式',
-        subtitle: '管理感應器、無線按壓開關、遙控器與接線方式照片（刪除或更名需密碼）',
+        subtitle: '照片同步至雲端供大家瀏覽；刪除或更名需輸入管理密碼',
         iconBg: 'bg-violet-600',
         activeTabText: 'text-violet-700',
         defaultLabel: '電動門開關',
@@ -949,7 +1013,7 @@
       },
       groove: {
         title: '開槽尺寸區',
-        subtitle: '管理天花板預留槽、嵌入軌道與地輪開槽尺寸圖照片（刪除或更名需密碼）',
+        subtitle: '照片同步至雲端供大家瀏覽；刪除或更名需輸入管理密碼',
         iconBg: 'bg-rose-600',
         activeTabText: 'text-rose-700',
         defaultLabel: '開槽尺寸圖',
@@ -957,7 +1021,7 @@
       }
     };
 
-    function openMediaDB() {
+    function openLocalMediaDB() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
@@ -972,42 +1036,123 @@
       });
     }
 
-    async function getAllMediaItems() {
+    async function readLocalCache() {
       try {
-        const db = await openMediaDB();
-        return new Promise((resolve, reject) => {
+        const db = await openLocalMediaDB();
+        return new Promise((resolve) => {
           const tx = db.transaction(STORE_NAME, 'readonly');
-          const store = tx.objectStore(STORE_NAME);
-          const req = store.getAll();
+          const req = tx.objectStore(STORE_NAME).getAll();
           req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
+          req.onerror = () => resolve([]);
         });
       } catch (e) {
         return [];
       }
     }
 
-    async function saveMediaItem(item) {
-      const db = await openMediaDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(item);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
+    async function replaceLocalCache(items) {
+      try {
+        const db = await openLocalMediaDB();
+        await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          store.clear();
+          items.forEach(item => store.put(item));
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        });
+      } catch (e) {}
     }
 
-    async function deleteMediaItem(id) {
-      const db = await openMediaDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
+    async function fetchCloudMediaItems() {
+      if (!firestoreDb) return null;
+      const snap = await firestoreDb.collection(FIRESTORE_COLLECTION).get();
+      const list = [];
+      snap.forEach(doc => {
+        const d = doc.data() || {};
+        list.push({
+          id: doc.id,
+          category: d.category || 'glass',
+          name: d.name || '未命名照片',
+          dataUrl: d.dataUrl || '',
+          createdAt: d.createdAt || '',
+          orderTs: d.orderTs || 0
+        });
       });
+      list.sort((a, b) => (a.orderTs || 0) - (b.orderTs || 0));
+      return list;
     }
 
-    function compressImageFile(file, maxDim = 1280, quality = 0.82) {
+    async function getAllMediaItems(forceCloud = false) {
+      if (!forceCloud && inMemoryMediaCache.length > 0) {
+        return inMemoryMediaCache;
+      }
+
+      if (firestoreDb) {
+        try {
+          setCloudStatus('syncing', '同步中...');
+          const cloudList = await fetchCloudMediaItems();
+          inMemoryMediaCache = cloudList;
+          await replaceLocalCache(cloudList);
+          setCloudStatus('cloud', '雲端同步');
+          return cloudList;
+        } catch (err) {
+          console.warn('雲端讀取失敗，改用本機快取:', err);
+          setCloudStatus('offline', '本機快取');
+        }
+      }
+
+      const localList = await readLocalCache();
+      inMemoryMediaCache = localList;
+      return localList;
+    }
+
+    async function saveMediaItemToCloud(item) {
+      if (!firestoreDb) {
+        throw new Error('尚未連線雲端資料庫');
+      }
+      setCloudStatus('syncing', '上傳中...');
+      await firestoreDb.collection(FIRESTORE_COLLECTION).doc(item.id).set({
+        category: item.category,
+        name: item.name,
+        dataUrl: item.dataUrl,
+        createdAt: item.createdAt,
+        orderTs: item.orderTs || Date.now()
+      });
+      setCloudStatus('cloud', '雲端同步');
+    }
+
+    async function updateMediaNameInCloud(id, newName) {
+      if (!firestoreDb) {
+        throw new Error('尚未連線雲端資料庫');
+      }
+      setCloudStatus('syncing', '更新中...');
+      await firestoreDb.collection(FIRESTORE_COLLECTION).doc(id).update({
+        name: newName
+      });
+      setCloudStatus('cloud', '雲端同步');
+    }
+
+    async function deleteMediaItemFromCloud(id) {
+      if (!firestoreDb) {
+        throw new Error('尚未連線雲端資料庫');
+      }
+      setCloudStatus('syncing', '刪除中...');
+      await firestoreDb.collection(FIRESTORE_COLLECTION).doc(id).delete();
+      setCloudStatus('cloud', '雲端同步');
+    }
+
+    async function refreshMediaFromCloud(showNotice = false) {
+      await getAllMediaItems(true);
+      await renderMediaGrid();
+      await updateMediaBadges();
+      if (showNotice) {
+        showToast('已同步最新雲端照片');
+      }
+    }
+
+    // 壓縮控制單張約 300KB 左右，100 張內約 ~40MB 符合 Firestore 免費額度
+    function compressImageFile(file, maxDim = 1024, quality = 0.78) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (e) => {
@@ -1029,7 +1174,13 @@
             canvas.height = h;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+
+            let outUrl = canvas.toDataURL('image/jpeg', quality);
+            // 若單張壓縮後仍偏大（超過約 680KB Base64），再降一階品質確保不超過單筆文件上限
+            if (outUrl.length > 680000) {
+              outUrl = canvas.toDataURL('image/jpeg', 0.62);
+            }
+            resolve(outUrl);
           };
           img.onerror = reject;
           img.src = e.target.result;
@@ -1040,7 +1191,7 @@
     }
 
     async function updateMediaBadges() {
-      const items = await getAllMediaItems();
+      const items = await getAllMediaItems(false);
       const counts = {
         glass: items.filter(i => i.category === 'glass').length,
         hardware: items.filter(i => i.category === 'hardware').length,
@@ -1098,7 +1249,9 @@
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      await getAllMediaItems(true);
       await renderMediaGrid();
+      await updateMediaBadges();
     }
 
     function closeMediaModal() {
@@ -1112,27 +1265,38 @@
       if (!files.length) return;
 
       const cfg = MEDIA_CATEGORIES[currentMediaCategory] || MEDIA_CATEGORIES.glass;
-      showToast(`正在處理 ${files.length} 張照片...`);
+      showToast(`正在上傳 ${files.length} 張照片至雲端...`);
+
+      let successCount = 0;
       for (const file of files) {
         try {
           const dataUrl = await compressImageFile(file);
           const cleanName = file.name.replace(/\.[^/.]+$/, '') || cfg.defaultLabel;
+          const nowTs = Date.now() + successCount;
           const item = {
-            id: 'media_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            id: 'media_' + nowTs + '_' + Math.random().toString(36).slice(2, 7),
             category: currentMediaCategory,
             name: cleanName,
             dataUrl: dataUrl,
-            createdAt: new Date().toLocaleDateString('zh-TW')
+            createdAt: new Date().toLocaleDateString('zh-TW'),
+            orderTs: nowTs
           };
-          await saveMediaItem(item);
+          await saveMediaItemToCloud(item);
+          inMemoryMediaCache.push(item);
+          successCount++;
         } catch (err) {
-          console.error(err);
+          console.error('上傳照片失敗:', err);
+          showToast('部分照片上傳失敗，請檢查網路或檔案大小');
         }
       }
+
       event.target.value = '';
-      await renderMediaGrid();
-      await updateMediaBadges();
-      showToast('照片已成功儲存至本機！');
+      if (successCount > 0) {
+        await replaceLocalCache(inMemoryMediaCache);
+        await renderMediaGrid();
+        await updateMediaBadges();
+        showToast(`已成功上傳 ${successCount} 張照片至雲端！`);
+      }
     }
 
     async function renameMediaItem(id, inputEl, oldEncodedName) {
@@ -1146,13 +1310,17 @@
       requestPasswordAuth(
         `變更照片名稱（「${oldName}」→「${proposedName}」）需輸入管理密碼：`,
         async () => {
-          const items = await getAllMediaItems();
-          const target = items.find(i => i.id === id);
-          if (target) {
-            target.name = proposedName;
-            await saveMediaItem(target);
+          try {
+            await updateMediaNameInCloud(id, proposedName);
+            const target = inMemoryMediaCache.find(i => i.id === id);
+            if (target) target.name = proposedName;
+            await replaceLocalCache(inMemoryMediaCache);
             inputEl.dataset.currentName = encodeURIComponent(proposedName);
-            showToast('已更新照片名稱');
+            showToast('已更新雲端照片名稱');
+          } catch (err) {
+            console.error(err);
+            inputEl.value = oldName;
+            showToast('雲端更新失敗，請稍後再試');
           }
         },
         () => {
@@ -1167,10 +1335,17 @@
       requestPasswordAuth(
         `刪除「${displayName}」需輸入管理密碼：`,
         async () => {
-          await deleteMediaItem(id);
-          await renderMediaGrid();
-          await updateMediaBadges();
-          showToast('已刪除照片');
+          try {
+            await deleteMediaItemFromCloud(id);
+            inMemoryMediaCache = inMemoryMediaCache.filter(i => i.id !== id);
+            await replaceLocalCache(inMemoryMediaCache);
+            await renderMediaGrid();
+            await updateMediaBadges();
+            showToast('已從雲端刪除照片');
+          } catch (err) {
+            console.error(err);
+            showToast('雲端刪除失敗，請稍後再試');
+          }
         },
         () => {
           showToast('已取消刪除');
@@ -1199,7 +1374,7 @@
       const emptyTitle = document.getElementById('mediaEmptyTitle');
       const cfg = MEDIA_CATEGORIES[currentMediaCategory] || MEDIA_CATEGORIES.glass;
 
-      const allItems = await getAllMediaItems();
+      const allItems = await getAllMediaItems(false);
       const filtered = allItems
         .filter(item => item.category === currentMediaCategory)
         .reverse();
@@ -1824,7 +1999,7 @@
 
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
           const swCode = `
-            const CACHE_NAME = 'door-calc-offline-v12';
+            const CACHE_NAME = 'door-calc-offline-v13';
             self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll([self.location.href]).catch(() => {}))); });
             self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
             self.addEventListener('fetch', (e) => {
@@ -1863,15 +2038,17 @@
       chevronDetails.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       restoreStateFromStorage();
       initStandalonePWA();
+      initFirebaseCloud();
       setPrimarySide(currentPrimarySide);
       setOpeningDirection(currentOpeningDir);
       setGlassOrientation(currentGlassOrientation);
       switchMainTab('plan');
       calculateAll();
-      updateMediaBadges();
+      await getAllMediaItems(true);
+      await updateMediaBadges();
     });
   </script>
 </body>
